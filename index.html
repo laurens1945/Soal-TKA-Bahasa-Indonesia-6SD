@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Worksheet Interaktif TKA Bahasa Indonesia Kelas 6 SD — 25 Soal Fokus Materi</title>
+  <meta name="description" content="Worksheet interaktif 25 soal latihan TKA Bahasa Indonesia Kelas 6 SD berbasis materi inti (Kosakata, Majas, Kalimat Efektif, Ide Pokok, Fakta-Opini, Unsur Intrinsik) dengan format Pilihan Ganda, PGK, Benar/Salah, dan Menjodohkan.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Hero Header -->
+  <header class="hero">
+    <div class="container hero-inner">
+      <div class="hero-badges">
+        <span class="badge badge-primary">TKA Bahasa Indonesia SD Kelas 6</span>
+        <span class="badge badge-teal">25 Soal • Skor 100</span>
+        <span class="badge badge-amber">Fokus Materi &amp; Teks Ringkas</span>
+      </div>
+      <h1>Worksheet Interaktif TKA Bahasa Indonesia</h1>
+      <p class="hero-subtitle">
+        Pahami dulu materi inti Bahasa Indonesia Kelas 6 SD lewat ringkasan singkat dan 25 soal interaktif
+        (Pilihan Ganda, PGK, Benar/Salah, dan Menjodohkan) — tanpa essay dan tanpa teks yang terlalu panjang.
+      </p>
+
+      <!-- Student Info + Mode Switcher -->
+      <div class="control-bar no-print">
+        <div class="student-fields">
+          <div class="field-group">
+            <label for="studentName">Nama Siswa</label>
+            <input type="text" id="studentName" placeholder="Tulis namamu di sini...">
+          </div>
+          <div class="field-group field-small">
+            <label for="studentClass">Kelas</label>
+            <input type="text" id="studentClass" placeholder="Contoh: 6A">
+          </div>
+        </div>
+        <div class="mode-switcher" role="group" aria-label="Pilih Mode Pengerjaan">
+          <button type="button" class="mode-btn active" data-mode="learn" id="btnModeLearn">
+            Mode Belajar (Cek per Soal)
+          </button>
+          <button type="button" class="mode-btn" data-mode="exam" id="btnModeExam">
+            Mode Tryout (Nilai di Akhir)
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Progress & Module Nav -->
+  <nav class="sticky-nav no-print" aria-label="Navigasi Modul dan Progres">
+    <div class="container sticky-inner">
+      <div class="module-pills" id="modulePills">
+        <button type="button" class="pill active" data-filter="all">Semua (25)</button>
+        <button type="button" class="pill" data-filter="1">1. Kosakata</button>
+        <button type="button" class="pill" data-filter="2">2. Majas &amp; Ungkapan</button>
+        <button type="button" class="pill" data-filter="3">3. Kalimat Efektif</button>
+        <button type="button" class="pill" data-filter="4">4. Ide Pokok &amp; Fakta</button>
+        <button type="button" class="pill" data-filter="5">5. Unsur Cerita</button>
+      </div>
+      <div class="progress-box">
+        <div class="progress-text">
+          <span>Terjawab: <strong id="answeredCount">0</strong>/25</span>
+          <span id="liveScoreBadge" class="score-pill hidden">Skor: <strong id="liveScoreVal">0</strong></span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Worksheet Content -->
+  <main class="container main-content">
+    <!-- Result Summary Panel (shown after grading) -->
+    <section id="resultPanel" class="result-panel hidden" aria-live="polite"></section>
+
+    <!-- Dynamic Modules & Questions Container -->
+    <div id="worksheetContainer"></div>
+
+    <!-- Bottom Action Bar -->
+    <section class="action-bar no-print">
+      <div class="action-info">
+        <h3>Sudah selesai mengerjakan?</h3>
+        <p>Klik tombol di samping untuk menghitung nilai akhir (Skor Maksimal 100) dan melihat pembahasan lengkap per modul.</p>
+      </div>
+      <div class="action-buttons">
+        <button type="button" class="btn btn-primary" id="btnSubmitAll">Periksa Semua &amp; Hitung Nilai</button>
+        <button type="button" class="btn btn-outline" id="btnPrint">Cetak / Simpan PDF</button>
+        <button type="button" class="btn btn-danger-outline" id="btnReset">Reset Jawaban</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container">
+      <p>Disusun berdasarkan Kerangka Asesmen TKA Bahasa Indonesia SD Kelas 6 (Pusmendik Kemendikdasmen &amp; Kurikulum Merdeka).</p>
+    </div>
+  </footer>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
